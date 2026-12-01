@@ -2,7 +2,7 @@
 
 ## Context
 
-This repository contains a **synthetic SRE training scenario** for investigating slowness and failures in the "Movie Store" checkout flow. The data enables correlation of technical metrics, business outcomes, and logs to practice incident analysis with Grafana and Elasticsearch.
+This repository contains a **SRE training scenario** for investigating slowness and failures in the "Movie Store" checkout flow. The data enables correlation of technical metrics, business outcomes, and logs to practice incident analysis with Grafana and Elasticsearch.
 
 The scenario includes two environments:
 
@@ -43,7 +43,7 @@ The metrics contain 45 points per daily window, from 19:20 to 20:04 UTC, at one-
 
 ## Grafana
 
-The metrics CSV files can be explored using the Infinity CSV data source. The [`grafana-dashboard-requirements.csv`](./grafana-dashboard-requirements.csv) file contains a guide to panels and thresholds. The [`grafana-prompts.txt`](./prompts/grafana-prompts.txt) and [`grafana-prompts-es.txt`](./prompts/grafana-prompts-es.txt) files contain Grafana prompts classified by quality and intent, including ambiguous examples and robustness tests.
+The metrics CSV files can be explored using the Infinity CSV data source. The [`grafana-dashboard-requirements.csv`](./grafana-dashboard-requirements.csv) file contains a guide to panels and thresholds. The [`grafana-prompts.txt`](./prompts/grafana-prompts.txt) file contain Grafana prompts classified by quality and intent, including ambiguous examples and robustness tests.
 
 The exported dashboards are available in [`dashboards/`](./dashboards/). The [dashboard guide](./dashboards/Dashboards.md) describes the screenshots and links each image to its exported JSON. Verify and configure the dashboard data source in your own instance before importing it.
 
