@@ -1,5 +1,9 @@
 # Repository files
+.gitignore
+README-ES.md
+prompts/*-es.txt
 bkp/
+
 
 # Editor settings
 .vscode/
