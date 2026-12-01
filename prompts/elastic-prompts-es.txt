@@ -1,4 +1,4 @@
-PROMPT: CREA UN DASHBOARD DE OBSERVABILIDAD EN KIBANA PARA CHECKOUT.
+PROMPT: CREA UN DASHBOARD DE OBSERVABILIDAD EN KIBANA.
 
 Usa el índice o data stream `sre-lab-logs*` y los campos disponibles en los documentos. Primero confirma que los campos y sus tipos existan; no inventes campos ni asumas que los CSV de métricas están en el mismo índice. Propón una estructura de dashboard con filtros para `service.name`, `deployment.environment` y `@timestamp`.
 

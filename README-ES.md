@@ -45,7 +45,7 @@ Las métricas tienen 45 puntos por ventana diaria, de 19:20 a 20:04 UTC, a inter
 
 Los CSV de métricas pueden explorarse con Infinity como fuente de datos CSV. El archivo [`grafana-dashboard-requirements.csv`](./grafana-dashboard-requirements.csv) contiene una guía de paneles y umbrales. Los archivos [`grafana-prompts.txt`](./prompts/grafana-prompts.txt) y [`grafana-prompts-es.txt`](./prompts/grafana-prompts-es.txt) contienen prompts para Grafana clasificados por calidad e intención, incluidos ejemplos ambiguos y pruebas de robustez.
 
-Los dashboards exportados disponibles están en [`dashboards/`](./dashboards/). Verifica y configura la fuente de datos del dashboard en tu propia instancia antes de importarlo.
+Los dashboards exportados disponibles están en [`dashboards/`](./dashboards/). La [guía de dashboards](./dashboards/Dashboards.md) describe las capturas y relaciona cada imagen con su JSON exportado. Verifica y configura la fuente de datos del dashboard en tu propia instancia antes de importarlo.
 
 ## Elasticsearch
 

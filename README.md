@@ -45,7 +45,7 @@ The metrics contain 45 points per daily window, from 19:20 to 20:04 UTC, at one-
 
 The metrics CSV files can be explored using the Infinity CSV data source. The [`grafana-dashboard-requirements.csv`](./grafana-dashboard-requirements.csv) file contains a guide to panels and thresholds. The [`grafana-prompts.txt`](./prompts/grafana-prompts.txt) and [`grafana-prompts-es.txt`](./prompts/grafana-prompts-es.txt) files contain Grafana prompts classified by quality and intent, including ambiguous examples and robustness tests.
 
-The exported dashboards are available in [`dashboards/`](./dashboards/). Verify and configure the dashboard data source in your own instance before importing it.
+The exported dashboards are available in [`dashboards/`](./dashboards/). The [dashboard guide](./dashboards/Dashboards.md) describes the screenshots and links each image to its exported JSON. Verify and configure the dashboard data source in your own instance before importing it.
 
 ## Elasticsearch
 
