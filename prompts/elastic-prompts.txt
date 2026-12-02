@@ -1,8 +1,17 @@
 PROMPT: CREATE A OBSERVABILITY DASHBOARD IN KIBANA.
 
 Use the `sre-lab-logs*` index. First, verify that the fields and their types exist; do not invent fields or assume that the metrics CSV files are in the same index. Propose a dashboard structure with filters for `service.name`, `deployment.environment`, and `@timestamp`. The data in the sre-lab-logs* index falls within the range of December 10 to December 12, 2026.
-
 Include panels useful for investigating errors, request duration, and database pool usage. For each panel, specify the visualization, aggregation, and an executable ES|QL query. Distinguish request documents (`event.kind == "event"`) from alerts (`event.kind == "alert"`). If a data point is unavailable in the logs, indicate this and specify which additional index or ingestion process is needed.
+
+### **Option 1: Direct & Specific**
+"Create a dashboard for investigating errors, request duration, and database pool usage in the sre-lab-logs index. Include panels for error trends, latency percentiles, and pool saturation. Distinguish between event_kind 'event' and 'alert'. The data in the sre-lab-logs* index falls within the range of December 10 to December 12, 2026."
+
+### **Option 2: Goal-Oriented**
+"Build an SRE troubleshooting dashboard that helps me investigate slow requests, track errors by service, and monitor database connection pool pressure."
+
+### **Option 3**
+"Create a comprehensive dashboard for the sre-lab-logs* index covering errors, performance, and database metrics."
+
 
 PROMPT: HOW DO I UPLOAD A CSV FILE AND EXPLORE IT IN ELASTIC/KIBANA?
 
@@ -34,3 +43,29 @@ Analyze documents from `sre-lab-logs*` for `checkout-service`. Clearly separate:
 - Additional data needed and next ES|QL queries.
 
 Filter requests with `event.kind == "event"` and review alerts (`event.kind == "alert"`) separately. Do not declare a root cause merely because two signals increase at the same time. Clarify that the logs are synthetic samples and do not represent the complete request volume.
+
+PROMPT: CREATE AN INCIDENT DASHBOARD.
+
+Use `data/sre-lab-incidents.ndjson` as the source file and guide me through importing it into a dedicated Kibana index such as `sre-lab-incidents`. Before creating visualizations, inspect the imported mappings and confirm the available fields and types, especially `service`, `environment`, `state`, `active`, `severity`, `scenario_phase`, `duration_minutes`, `metrics.*`, `mitigation_metrics.*`, `thresholds.*`, and `log_evidence`.
+
+Create an incident-management dashboard with filters for service, environment, state, severity, and `@timestamp`. Include panels for incident count and severity, active versus resolved incidents, incidents by service and phase, duration for resolved incidents, and incident-versus-mitigation metric comparisons where both values exist. Include a way to inspect the incident description and `log_evidence` for a selected incident. For every panel, provide the visualization, aggregation, and a complete ES|QL query when supported by the actual mappings and Kibana version; otherwise give the closest supported Lens or Discover steps.
+
+The NDJSON contains a small set of synthetic incident documents. Each document has pre-aggregated metrics for observation windows, not a complete time series of individual requests. Do not treat these documents as raw logs, infer continuous trends from their summary values, or assume every service has every metric. Handle missing values explicitly and distinguish measured evidence from incident descriptions and hypotheses.
+
+PROMPT: IDENTIFY CANDIDATE SLIs IN THE INCIDENT DATA.
+
+Inspect the fields in the `sre-lab-incidents` index and identify which ones could serve as candidate SLIs for a specified service and user journey. Consider availability/error rate (`metrics.http_5xx_percent_*`), latency (`metrics.latency_p95_seconds_*`), and relevant business outcomes such as checkout completion only when the needed numerator and denominator are available. For each candidate, state its definition, units, source fields, aggregation/window, and limitations; distinguish a measured indicator from a target.
+
+Do not calculate a request-level rate or percentile from pre-aggregated incident summaries. Check field mappings and whether data is sufficiently complete and representative. If the dataset lacks the denominator, normal-operation measurements, or a suitable time series, explain what telemetry or event data must be ingested before the SLI can be measured reliably.
+
+PROMPT: PROPOSE AN SLO FROM VERIFIED SLIs.
+
+Using only verified SLIs for the selected service and user journey, help define an SLO by asking for or clearly separating the target percentage, measurement window, eligible events, good events, and exclusions. Explain how to calculate the error budget from the chosen objective and window, and provide queries only if the indexed data supports that calculation.
+
+The `thresholds.*` values in `sre-lab-incidents` are incident alert thresholds; do not assume they are SLO targets. The incident documents contain synthetic, pre-aggregated incident and mitigation windows rather than representative steady-state service measurements. If an objective cannot be responsibly derived from this data, state the missing evidence and leave the target undecided instead of inventing one.
+
+PROMPT: CHECK FOR SLA EVIDENCE AND ASSESS COMPLIANCE.
+
+Review the `sre-lab-incidents` data for explicit SLA terms and evidence needed to assess them. Check for a contractual availability or performance target, measurement period, eligible service/customer scope, exclusions, and remedy or service-credit terms. Compare measured data with those terms only when both the contract definition and sufficiently complete measurements are available.
+
+Do not treat an SLI as an SLA, an SLO as a contractual commitment, or alert thresholds, incident severity, and resolution status as proof of SLA compliance. If the NDJSON does not contain the governing agreement or the required measurement data, say that compliance cannot be determined and list the exact documents or telemetry needed.
