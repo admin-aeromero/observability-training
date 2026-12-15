@@ -1,54 +1,219 @@
-# Observability Training
 
-## Context
+# Enterprise SRE and AI-Powered Observability Lab
 
-This repository contains a **SRE training scenario** for investigating slowness and failures in the "Movie Store" checkout flow. The data enables correlation of technical metrics, business outcomes, and logs to practice incident analysis with Grafana and Elasticsearch.
+This repository provides a complete hands-on training environment focused on Site Reliability Engineering (SRE), OpenTelemetry, Grafana, Elastic Observability, and AI-powered operations.
 
-The scenario includes two environments:
+## Learning Goals
 
-- **`dev` (December 10, 2026):** warning signals before production. From 19:35 to 19:44 UTC, latency, load, and database pool usage increase gradually; mitigation is simulated from 19:45 to 19:49.
-- **`prod` (December 11, 2026):** normal operations until 19:29 UTC; checkout incident from **19:30 to 19:44 UTC**, followed by mitigation starting at 19:45.
-- **`prod` (December 12, 2026):** reference data in a normal state.
+Participants will learn how to:
 
-During the production incident, HTTP 5xx errors, elevated p95 latency, database pool exhaustion, and deterioration of checkout outcomes coincide. At 19:30 UTC, a `CRITICAL` alert also records a summary of these signals. The coincidence helps investigate a hypothesis but does not, by itself, prove the root cause.
+- Instrument applications using OpenTelemetry.
+- Collect metrics, logs, and traces using industry standards.
+- Visualize and analyze telemetry with Grafana and Elastic.
+- Use AI capabilities to accelerate incident detection and root cause analysis.
+- Validate AI-generated findings using deterministic evidence.
+- Apply governance and safety controls before operational decisions.
+- Explain the fundamental concepts of observability and its differences from traditional monitoring.
+- Identify the four main types of telemetry data: metrics, logs, traces, and events.
+- Understand the purpose of OpenTelemetry as a standard for generating and transporting observability signals.
+- Interpret service indicators using SLIs, SLOs, and SLAs.
+- Apply the Golden Signals and the RED and USE methods to detect, classify, and investigate performance problems.
+- Correlate technical signals and events to diagnose incidents with greater accuracy.
 
-> All data is generated for training and does not represent real telemetry. Timestamps use UTC (`Z`).
+## Training Workflow
 
-## Data files
+Application
 
-| File | Content |
-| --- | --- |
-| [`sre-lab-metrics.csv`](./data/sre-lab-metrics.csv) | Per-minute technical metrics: request rate, 5xx percentage, p95 latency, CPU, pool connections, and database timeouts. |
-| [`sre-lab-business-metrics.csv`](./data/sre-lab-business-metrics.csv) | Per-minute business metrics: started and completed checkouts, abandoned carts, and attempted and rejected payments. |
-| [`sre-lab-logs.csv`](./data/sre-lab-logs.csv) | Samples of checkout events and one critical alert. Contains five request events per metrics interval, plus the alert. |
+↓
 
-The metrics files share `timestamp`, `service`, `environment`, and `phase`, so they can be correlated directly by timestamp. The logs use the fields `@timestamp`, `service.name`, and `deployment.environment`; request events can be identified with `event.kind=event`, and the alert with `event.kind=alert`.
+OpenTelemetry
 
-### Scenario phases
+↓
 
-- `normal`: reference values.
-- `warning`: gradual degradation in `dev`.
-- `incident`: production failure.
-- `mitigation`: simulated recovery after degradation or an incident.
+Telemetry Pipeline
 
-The metrics contain 45 points per daily window, from 19:20 to 20:04 UTC, at one-minute intervals. The logs are synthetic samples, not an exhaustive record of every request; therefore, their counts must not be interpreted as the total real traffic.
+↓
 
-## Exercise usage
+Grafana + Elastic
 
-1. Compare the normal `prod` values with the incident period.
-2. Determine which signals increase first in `dev` and whether they could serve as preventive indicators.
-3. Correlate latency, 5xx errors, and pool saturation with cart abandonment, payment rejections, and completed checkouts.
-4. Check whether the signals improve during mitigation and how long the business indicators take to recover.
-5. Separate observed facts, hypotheses, and additional data needed to establish a root cause.
+↓
 
-## Grafana
+AI-Assisted Analysis
 
-The metrics CSV files can be explored using the Infinity CSV data source. The [`grafana-dashboard-requirements.csv`](./grafana-dashboard-requirements.csv) file contains a guide to panels and thresholds. The [`grafana-prompts.txt`](./prompts/grafana-prompts.txt) file contain Grafana prompts classified by quality and intent, including ambiguous examples and robustness tests.
+↓
 
-The exported dashboards are available in [`dashboards/`](./dashboards/). The [dashboard guide](./dashboards/Dashboards.md) describes the screenshots and links each image to its exported JSON. Verify and configure the dashboard data source in your own instance before importing it.
+Human Validation
 
-## Elasticsearch
+↓
 
-The [`elastic-esql.txt`](./prompts/elastic-esql.txt) file contains example ES|QL queries for grouping errors, analyzing time ranges, and investigating pool saturation. The [`elastic-prompts.txt`](./prompts/elastic-prompts.txt) file contains prompts for exploring logs, uploading CSV files, and creating Kibana dashboards. The `event.kind` field allows alerts to be separated from request events so they are not mixed in aggregations.
+Operational Decision
 
-Before running the queries, ingest the logs CSV into an index or data stream named `sre-lab-logs*`, or adapt that name to the destination you use.
+## Core Technologies
+
+- OpenTelemetry
+- Grafana
+- Prometheus
+- Loki
+- Tempo
+- Elastic Observability
+- ES|QL
+- Elastic AI for Observability
+- Grafana Assistant
+
+## Business Outcomes
+
+- Reduce Mean Time To Detection (MTTD)
+- Reduce Mean Time To Resolution (MTTR)
+- Improve Reliability Engineering Practices
+- Enable Safe Adoption of Generative AI in Operations
+
+## Target Audience
+
+- SRE Engineers
+- Platform Engineers
+- DevOps Engineers
+- Operations Teams
+- Application Support Teams
+- Cloud Engineers
+
+
+## Observability Training Goals
+
+## Repository Structure
+
+observability-training/
+│
+├── README.md
+│
+├── 01-foundations/
+│   ├── Foundations.md
+│   ├── observability-basics.md
+│   ├── metrics.md
+│   ├── logs.md
+│   ├── traces.md
+│   ├── golden-signals.md
+│   ├── sli-slo-sla.md
+│   └── red-vs-use-method.md
+│
+├── 02-opentelemetry/
+│   ├── README.md
+│   ├── architecture.md
+│   ├── collector/
+│   │   ├── otel-collector.yaml
+│   │   └── README.md
+│   ├── instrumentation/
+│   │   ├── java.md
+│   │   ├── dotnet.md
+│   │   ├── nodejs.md
+│   │   └── python.md
+│   └── semantic-conventions.md
+│
+├── 03-grafana/
+│   ├── README.md
+│   ├── dashboards.md
+│   ├── prometheus.md
+│   ├── loki.md
+│   ├── tempo.md
+│   ├── alerting.md
+│   └── grafana-assistant.md
+│
+├── 04-elastic/
+│   ├── README.md
+│   ├── elastic-observability.md
+│   ├── esql.md
+│   ├── ai-observability.md
+│   ├── agent-builder.md
+│   └── root-cause-analysis.md
+│
+├── 05-ai-observability/
+│   ├── README.md
+│   ├── prompt-engineering.md
+│   ├── ai-evaluation-framework.md
+│   ├── hallucinations.md
+│   ├── deterministic-vs-generative.md
+│   └── incident-investigation.md
+│
+├── 06-ai-safety/
+│   ├── README.md
+│   ├── pii-protection.md
+│   ├── prompt-injection.md
+│   ├── governance.md
+│   ├── human-in-the-loop.md
+│   └── secure-runbooks.md
+│
+├── 07-incident-scenarios/
+│   ├── latency-spike/
+│   ├── memory-leak/
+│   ├── cpu-saturation/
+│   ├── vector-search-timeout/
+│   ├── kubernetes-crashloop/
+│   └── ecommerce-checkout-failure/
+│
+├── 08-hands-on-labs/
+│   ├── lab01-telemetry-generation.md
+│   ├── lab02-opentelemetry-collector.md
+│   ├── lab03-grafana-investigation.md
+│   ├── lab04-elastic-investigation.md
+│   ├── lab05-ai-assisted-rca.md
+│   └── lab06-runbook-validation.md
+│
+├── 09-capstone-lab/
+│   ├── README.md
+│   ├── scenario.md
+│   ├── student-guide.md
+│   ├── instructor-guide.md
+│   └── answer-key.md
+│
+├── assets/
+│   ├── diagrams/
+│   ├── screenshots/
+│   └── presentations/
+│
+└── datasets/
+    ├── logs/
+    ├── metrics/
+    └── traces/
+
+
+### Benefits of Training
+
+#### Benefits for Participants
+
+- Build practical skills in OpenTelemetry instrumentation and telemetry collection.
+- Learn to investigate incidents using metrics, logs, traces, dashboards, and service maps.
+- Understand how to calculate and interpret SLIs, SLOs, error budgets, and burn rates.
+- Gain experience correlating Grafana and Elastic telemetry during real incident scenarios.
+- Learn to distinguish confirmed evidence, hypotheses, and assumptions during root-cause analysis.
+- Develop safe prompting, validation, and human-in-the-loop practices for AI-assisted operations.
+- Improve the ability to communicate incident impact, evidence, decisions, and corrective actions.
+- Practice structured investigation and troubleshooting in a vendor-neutral environment.
+- Gain experience working with runbooks and evaluating whether AI-generated recommendations are safe.
+- Strengthen confidence in identifying performance and reliability problems across distributed systems.
+
+#### Benefits for the Business
+
+- Reduce Mean Time to Detection (MTTD) through better dashboards, alerts, and telemetry coverage.
+- Reduce Mean Time to Resolution (MTTR) through faster correlation and evidence-based investigations.
+- Improve system reliability by identifying capacity risks and recurring failure patterns earlier.
+- Increase confidence in service-level decisions through consistent SLIs, SLOs, and error budgets.
+- Reduce alert fatigue by improving alert quality and prioritizing measurable user impact.
+- Improve incident communication and standardize operational investigation practices.
+- Enable controlled adoption of generative AI in operations.
+- Lower operational risk by requiring deterministic evidence, governance, and human approval.
+- Improve cross-team collaboration among SRE, platform, development, security, and operations teams.
+- Reduce costs associated with telemetry sprawl by using consistent standards and focused retention.
+- Accelerate onboarding by providing repeatable training, scenarios, and reference runbooks.
+- Create a measurable foundation for AI-assisted root-cause analysis without replacing engineering judgment.
+
+#### Example Training Outcomes
+
+The following outcomes can be measured through workshops, labs, and capstone evaluation:
+
+| Outcome | Example Measure |
+|---|---|
+| Participants can instrument an application | Generate metrics, logs, and traces for a sample workload |
+| Participants can correlate telemetry | Move from an alert to traces and logs using service and trace identifiers |
+| Participants can calculate reliability | Compute an availability SLI and remaining error budget |
+| Participants can investigate a failure | Complete a structured incident timeline and validate a root-cause hypothesis |
+| Participants can evaluate AI output | Identify unsupported statements and missing evidence |
+| Participants can follow safe operations | Require human approval before a simulated operational action |
